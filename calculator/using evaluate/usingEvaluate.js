@@ -2,6 +2,19 @@
 //project-- make a calculator with use of js
 //this is my second calc using eval function
 //darshan university
+
+//eval runs any JavaScript, so only pass it numbers and operators
+function calculate(expression) {
+    if (!/^(?:[\d\s.()+\-*\/]|\de[+\-]\d|Infinity)*$/.test(expression)) {
+        return "Syntax Error";
+    }
+    try {
+        return eval(expression) ?? "";
+    } catch (error) {
+        return "Syntax Error";
+    }
+}
+
 function clickOnButton(val) {
     if (val == 'X') {
         val = val.replace('X', '*')
@@ -28,7 +41,7 @@ function clickOnButton(val) {
             temp.value = -1 * temp.value;
             break;
         case '=':
-            temp.value = eval(temp.value);
+            temp.value = calculate(temp.value);
             break;
         default:
             temp.value = temp.value + val;
